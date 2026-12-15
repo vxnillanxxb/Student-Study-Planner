@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Study Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#e8e8e8; --ink:#000; --card:#f3f3f3; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'ABeeZee', Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  a { color:inherit; text-decoration:none; }
+
+  /* Header */
+  .header { position:relative; background:var(--ink); color:#fff; height:90px;
+    padding:14px 28px; display:flex; justify-content:space-between; align-items:flex-start;
+    border-radius:60px 0 100% 100% / 0 0 100% 60%; border-radius:0 0 50% 50% / 0 0 55px 20px; }
+  .header .logo { font-size:1.1rem; }
+  .header nav { display:flex; gap:28px; font-size:.95rem; }
+
+  /* Hero */
+  .hero { max-width:1000px; margin:60px auto 0; padding:0 70px; display:flex;
+    justify-content:space-between; align-items:center; gap:40px; }
+  .hero-text { max-width:360px; }
+  .bulb { width:60px; height:60px; margin-bottom:-14px; }
+  .hero h1 { font-weight:400; font-size:2.4rem; line-height:1.25; }
+  .hero p { font-size:.7rem; margin:18px 0 14px; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; font-size:.7rem;
+    padding:7px 11px; border-radius:4px; }
+  .hero-art { position:relative; width:320px; height:240px; flex-shrink:0; }
+  .hero-art img { position:absolute; mix-blend-mode:multiply; height:auto; }
+  .art-book { left:0; top:0; width:110px; }
+  .art-cal  { right:0; top:0; width:120px; }
+  .art-grad { left:70px; bottom:0; width:135px; }
+
+  /* Workflow */
+  .workflow { max-width:1000px; margin:90px auto 0; padding:0 78px; position:relative; }
+  .workflow .eyebrow { font-size:.65rem; }
+  .workflow h2 { font-weight:400; font-size:1.9rem; margin:10px 0 12px; }
+  .workflow .sub { font-size:.65rem; }
+  .arrow { position:absolute; right:240px; top:-30px; width:170px; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:55px; }
+  .step { position:relative; background:var(--card); border-radius:22px; padding:20px 16px;
+    min-height:112px; box-shadow:0 4px 6px rgba(0,0,0,.25); }
+  .step h3 { font-weight:400; font-size:1.15rem; margin-bottom:8px; }
+  .step p { font-size:.68rem; line-height:1.35; }
+  .step .num { position:absolute; top:-22px; right:-4px; font-size:2.4rem; line-height:1; }
+
+  /* FAQ */
+  .faq { max-width:880px; margin:90px auto 0; padding:0 20px; }
+  .faq h2 { font-weight:400; font-size:1.7rem; text-align:center; margin-bottom:70px; }
+  details { background:var(--card); border-radius:18px; margin-bottom:24px;
+    box-shadow:0 3px 4px rgba(0,0,0,.25); }
+  summary { list-style:none; cursor:pointer; padding:20px 20px; font-size:.8rem;
+    display:flex; justify-content:space-between; align-items:center; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:""; width:9px; height:9px; border:solid var(--ink); border-width:0 2.5px 2.5px 0;
+    transform:rotate(45deg); margin-right:6px; transition:transform .2s; }
+  details[open] summary::after { transform:rotate(-135deg); }
+  details p { padding:0 20px 20px; font-size:.78rem; line-height:1.5; }
+
+  /* Footer */
+  .footer { margin-top:150px; background:var(--ink); color:#fff; height:90px;
+    border-radius:50% 50% 0 0 / 40px 50px 0 0; display:flex; justify-content:flex-end;
+    align-items:flex-end; gap:40px; padding:0 150px 22px 0; font-size:.78rem; }
+
+  @media (max-width:800px) {
+    .hero { flex-direction:column; padding:0 24px; text-align:left; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .workflow { padding:0 24px; } .arrow { display:none; }
+    .footer { padding-right:30px; }
+  }
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="home">
+
+<header class="header">
+  <a class="logo" href="#">Student Study Planner</a>
+  <nav>
+    <a href="#workflow">↳ How it works?</a>
+    <a href="#" id="accountLink">Sign in</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <svg class="bulb" viewBox="0 0 60 60" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round">
+      <path d="M30 12c-8 0-13 6-13 12 0 5 3 8 6 11v6h14v-6c3-3 6-6 6-11 0-6-5-12-13-12z"/>
+      <path d="M26 46h8M27 50h6M30 2v5M10 10l4 4M50 10l-4 4M4 26h5M51 26h5"/>
+    </svg>
+    <h1>Plan your school week. Know what to study next.</h1>
+    <p>Know what to do, when and where.</p>
+    <a class="btn" href="login.html">↳ Get Started</a>
+  </div>
+
+  <div class="hero-art" aria-hidden="true">
+    <img class="art-book" src="book.png" alt="">
+    <img class="art-cal" src="calendar.png" alt="">
+    <img class="art-grad" src="student.png" alt="">
+  </div>
+</section>
+
+<section class="workflow" id="workflow">
+  <svg class="arrow" viewBox="0 0 170 100" fill="none" stroke="var(--ink)" stroke-width="2">
+    <path d="M0 8C80 -6 150 20 155 85"/><path d="M146 74l9 13 9-13"/>
+  </svg>
+  <p class="eyebrow">One connected workflow</p>
+  <h2>From deadline to preparation to result.</h2>
+  <p class="sub">Each part of the app has one job, and each one hands you naturally to the next.</p>
+
+  <div class="steps">
+    <article class="step"><span class="num">1</span><h3>Add</h3>
+      <p>Add an exam, assignment or personal task with only the fields it actually needs.</p></article>
+    <article class="step"><span class="num">2</span><h3>Plan</h3>
+      <p>See it on Calendar and choose the days you want to prepare. Exact time is optional.</p></article>
+    <article class="step"><span class="num">3</span><h3>Study</h3>
+      <p>Open Study, see a recommended next assessment and start a linked focus session.</p></article>
+    <article class="step"><span class="num">4</span><h3>Result</h3>
+      <p>Record the result in Marks and keep preparation and performance connected.</p></article>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Questions students usually ask</h2>
+  <details><summary>Is Student Study Planner free?</summary><p>Yes, Student Study Planner is free to use.</p></details>
+  <details><summary>How does study planning work?</summary><p>Study planning in Student Study Planner allows you to organize your tasks and schedule study sessions effectively.</p></details>
+  <details><summary>Can I use it for both school and university?</summary><p>Yes, Student Study Planner is designed to be used for both school and university purposes.</p></details>
+  <details><summary>Can I import Google Calendar?</summary><p>No, Google Calendar import is not currently supported.</p></details>
+</section>
+
+<footer class="footer">
+  <a href="services.html">Services</a>
+  <a href="about.html">↳ About us</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

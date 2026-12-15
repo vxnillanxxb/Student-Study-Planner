@@ -1,0 +1,156 @@
+/* app.css - sirf wo styles jo JavaScript ne nayi cheezon ke liye chahiye
+   (popup, list rows, calendar chips, toast, themes). Purani design ko nahi chheda. */
+
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+
+/* ---------- Themes (Settings > Themes) ---------- */
+/* Presets + custom are applied via JS (sets --ink --bg --card --line). Fallback CSS: */
+html[data-theme="sky"]  {--bg:#dbe8f2;--card:#eef5fa;--line:#b5c9d8;--ink:#0b3d5c}
+html[data-theme="mint"] {--bg:#dcebe0;--card:#eef7f0;--line:#b5cdbb;--ink:#1a4d3a}
+html[data-theme="sand"] {--bg:#efe6d6;--card:#f8f2e6;--line:#d3c6ac;--ink:#5c3d1a}
+html[data-theme="classic"]{--bg:#e8e8e8;--card:#f3f3f3;--line:#c9c9c9;--ink:#000000}
+.empty-row,.item,.mini-row{background:color-mix(in srgb,var(--card) 98%,var(--ink))}
+.chart{background:color-mix(in srgb,var(--card) 97%,var(--ink))}
+
+/* Tintable black PNG icons → primary color via CSS mask (data-URI) */
+img.tintable{
+  display:inline-block;
+  background-color:var(--ink)!important;
+  -webkit-mask-image:var(--icon-url);
+  mask-image:var(--icon-url);
+  -webkit-mask-mode:alpha;
+  mask-mode:alpha;
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+  mix-blend-mode:normal!important;
+  object-fit:contain;
+  vertical-align:top;
+}
+
+/* Custom theme color pickers */
+.color-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:.72rem}
+.color-row input[type="color"]{width:44px;height:32px;padding:0;border:1.5px solid var(--ink);border-radius:8px;cursor:pointer;background:transparent}
+.custom-colors{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.custom-colors .hint{font-size:.62rem;opacity:.75;margin-top:4px;line-height:1.35}
+
+/* ---------- Buttons ---------- */
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible,.mini:focus-visible,.chk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+select.btn:disabled{opacity:.6;cursor:not-allowed}
+
+/* ---------- Task / subject rows ---------- */
+.list{margin-top:14px}
+.item{display:flex;align-items:center;gap:12px;border-radius:14px;box-shadow:0 3px 4px rgba(0,0,0,.2);
+  padding:12px 18px;margin-bottom:10px}
+.item .chk{width:16px;height:16px;accent-color:var(--ink);flex-shrink:0;cursor:pointer}
+.item .info{flex:1;min-width:0}
+.item b{display:block;font-weight:400;font-size:.85rem;overflow-wrap:anywhere}
+.item small{display:block;font-size:.62rem;margin-top:3px;opacity:.75}
+.item em{display:block;font-style:normal;font-size:.62rem;margin-top:3px;overflow-wrap:anywhere}
+.item.done b{text-decoration:line-through;opacity:.5}
+.item.late small::before{content:"⚠ "}
+.acts{display:flex;gap:6px;flex-shrink:0}
+.mini{background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:3px 10px;font:inherit;font-size:.62rem;cursor:pointer}
+.mini:hover{background:var(--ink);color:#fff}
+.mini-row{display:flex;justify-content:space-between;gap:12px;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.68rem}
+.mini-row small{opacity:.75;text-align:right}
+.mini-list{margin-top:12px}
+.chart-cap{display:block;font-size:.58rem;margin-top:6px;opacity:.7}
+#progressText{font-size:.65rem;margin-top:10px}
+
+/* ---------- Calendar ---------- */
+.cal-grid>*{min-width:0}
+.day{cursor:pointer;overflow:hidden}
+.day:hover{background:rgba(0,0,0,.05)}
+.day.other{opacity:.45}
+.day.week{min-height:150px}
+.day .num{display:inline-block;margin-bottom:2px}
+.day.today .num{background:var(--ink);color:#fff;border-radius:999px;padding:1px 6px}
+.chip{display:block;margin-top:3px;padding:1px 5px;border-radius:4px;font-size:.55rem;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.exam{background:var(--ink)}
+.chip.assignment{background:color-mix(in srgb,var(--ink) 55%,#888)}
+.chip.personal{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.done{text-decoration:line-through;opacity:.45}
+.more-chip{display:block;margin-top:3px;font-size:.55rem;opacity:.7}
+.views a.on{text-decoration:underline;text-underline-offset:5px}
+.views{align-items:center}
+.day-view{grid-column:1/-1;padding:20px 22px}
+.cal-grid .day-view .list{margin-top:18px}
+
+/* ---------- Modal (popup) ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:min(420px,100%);max-height:90vh;overflow:auto;padding:22px 24px;background:var(--card)}
+.modal h2{font-weight:400;font-size:1.25rem;margin-bottom:14px}
+.modal label{display:block;margin-bottom:12px;font-size:.7rem}
+.modal label span{display:block;margin-bottom:5px}
+.modal input,.modal select,.modal textarea{width:100%;font:inherit;font-size:.8rem;color:var(--ink);
+  background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px}
+.modal textarea{resize:vertical}
+.modal .msg{font-size:.8rem;line-height:1.45;margin-bottom:6px}
+.modal .err{font-size:.7rem;margin:4px 0 8px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.swatch{display:flex;align-items:center;gap:10px;font:inherit;font-size:.75rem;color:var(--ink);background:transparent;
+  border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left}
+.swatch i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);flex-shrink:0}
+.swatch.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:60;background:var(--ink);color:#fff;
+  font-size:.75rem;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:640px){
+  .item{padding:10px 12px;gap:8px}
+  .day.week{min-height:70px}
+}
+
+/* ---------- Hover: buttons grow a little ---------- */
+.btn,.mini,.circle,.swatch{transition:transform .18s ease,background-color .18s,color .18s,box-shadow .18s}
+.btn:hover,.mini:hover,.circle:hover,.swatch:hover{transform:scale(1.07)}
+.btn:active,.mini:active,.circle:active,.swatch:active{transform:scale(.98)}
+select.btn:disabled:hover{transform:none}
+.back-btn{white-space:nowrap}
+.tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.55rem;box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* ---------- FAQ (smooth) ---------- */
+.faq details{overflow:hidden}
+.faq details p{opacity:0;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease}
+.faq details[open] p{opacity:1;transform:none}
+.faq summary::after{transition:transform .3s ease}
+
+/* ---------- Hovering bulb ---------- */
+.bulb{overflow:visible;transform-origin:50% 90%;animation:bulb-float 3.2s ease-in-out infinite;
+  filter:drop-shadow(0 0 0 rgba(255,210,60,0))}
+.bulb path:last-child{animation:bulb-rays 3.2s ease-in-out infinite}
+@keyframes bulb-float{
+  0%,100%{transform:translateY(0) rotate(-2deg);filter:drop-shadow(0 0 2px rgba(255,200,40,.15))}
+  50%{transform:translateY(-6px) rotate(2deg);filter:drop-shadow(0 0 9px rgba(255,200,40,.55))}}
+@keyframes bulb-rays{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---------- Nav bulb (tab bar) animation ---------- */
+.app-nav a.active::before{transform-origin:50% 90%;animation:navbulb-float 3.2s ease-in-out infinite}
+@keyframes navbulb-float{
+  0%,100%{transform:translateX(-50%) translateY(0) rotate(-3deg);filter:drop-shadow(0 0 1px rgba(255,200,40,.15))}
+  50%{transform:translateX(-50%) translateY(-4px) rotate(3deg);filter:drop-shadow(0 0 6px rgba(255,200,40,.7))}}
+
+/* ---------- Tab bar links grow on hover ---------- */
+.app-nav a{transition:transform .18s ease;transform-origin:50% 60%}
+.app-nav a:hover{transform:scale(1.12)}
+
+/* ---------- Calendar day highlight ---------- */
+.day{transition:background-color .15s ease,box-shadow .15s ease}
+.day:hover{background:rgba(0,0,0,.09);box-shadow:inset 0 0 0 2px var(--ink)}
+
+/* ---------- Collapsible section headers ---------- */
+.collapse-head{cursor:pointer;user-select:none;outline:none}
+.collapse-head:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.group h2::before{transition:transform .3s ease}
+.group.collapsed h2::before{transform:rotate(-45deg) translateX(-2px)}
+.chart-grid:has(.group.collapsed){align-items:start}
